@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Harmony</title>
+<meta name="description" content="Simple, research-based health tips, food facts and tools.">
+<style>
+/* ===== COLOURS: change these to restyle the whole site ===== */
+:root{--green:#1f6b4a;--light:#f4f8f3;--accent:#f29f3d;--text:#1d2b24;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:var(--light);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;background:var(--green);display:flex;justify-content:space-around;padding:12px 4px;z-index:1}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+header{text-align:center;padding:40px 20px;background:#dcefe2}
+header h1{color:var(--green);font-size:34px}
+.button{display:inline-block;margin-top:16px;background:var(--accent);color:#1d2b24;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:700}
+section{max-width:800px;margin:auto;padding:30px 16px;scroll-margin-top:50px}
+h2{color:var(--green);margin-bottom:14px}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #b9cfc0;border-radius:10px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card,details,.tool{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.icon{font-size:38px}
+details{margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:10px}
+button{width:100%;padding:12px;background:var(--green);color:#fff;border:0;border-radius:10px;font-size:16px;font-weight:700}
+#result{margin-top:12px;font-weight:700}
+footer{background:var(--green);color:#fff;text-align:center;padding:24px 16px;font-size:14px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#foods">Foods</a>
+  <a href="#blog">Blog</a>
+  <a href="#tools">Tools</a>
+  <a href="#about">About</a>
+</nav>
+
+<header id="home">
+  <h1>Health Harmony 🌿</h1>
+  <p>Simple, research-based health tips for everyday life.</p>
+  <!-- CHECK THIS: replace with your exact TikTok link -->
+  <a class="button" href="https://www.tiktok.com/@healthharmony900">Follow on TikTok</a>
+</header>
+
+<section id="foods">
+  <h2>Food Guide</h2>
+  <input id="search" type="search" placeholder="Search foods or nutrients...">
+  <div class="grid">
+    <!-- To add a food: copy one whole "card" block and edit it -->
+    <div class="card"><div class="icon">🍊</div><h3>Orange</h3><p>Rich in vitamin C, which helps the body absorb iron from plant foods.</p></div>
+    <div class="card"><div class="icon">🍌</div><h3>Banana</h3><p>A handy source of potassium and energy.</p></div>
+    <div class="card"><div class="icon">🥑</div><h3>Avocado</h3><p>Provides fibre and healthy unsaturated fats.</p></div>
+    <div class="card"><div class="icon">🥬</div><h3>Dodo (amaranth)</h3><p>A leafy green with folate, iron and vitamin A precursors.</p></div>
+    <div class="card"><div class="icon">🎃</div><h3>Pumpkin</h3><p>Its orange flesh has beta-carotene, which the body turns into vitamin A.</p></div>
+    <div class="card"><div class="icon">🍉</div><h3>Watermelon</h3><p>About 90% water, so it helps with hydration.</p></div>
+  </div>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <!-- To add a post: copy from <details> to </details> and paste it here, newest first -->
+  <details>
+    <summary>How much fruit and vegetables do you need?</summary>
+    <p>The World Health Organization advises adults to eat at least 400 g of fruits and vegetables a day, about five portions. Potatoes, cassava and other starchy roots don't count.</p>
+  </details>
+  <details>
+    <summary>Clean hands, fewer infections</summary>
+    <p>Wash with soap and running water, scrubbing for at least 20 seconds. Cover palms, backs, between fingers, thumbs and nails. Wash before eating and cooking, and after using the toilet.</p>
+  </details>
+</section>
+
+<section id="tools">
+  <h2>BMI Calculator</h2>
+  <div class="tool">
+    <input id="weight" type="number" placeholder="Weight in kg">
+    <input id="height" type="number" placeholder="Height in cm">
+    <button onclick="bmi()">Calculate</button>
+    <p id="result"></p>
+    <small>For adults 20 and over. Not for pregnancy. BMI is a screening guide, not a diagnosis.</small>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Health Harmony shares clear, research-based health education.</p>
+</section>
+
+<footer>
+  <p>This site is for education only and does not replace advice from a health professional.</p>
+  <p><a href="https://www.tiktok.com/@healthharmony900">TikTok</a> · #HealthHarmony</p>
+</footer>
+
+<script>
+// Food search
+document.getElementById('search').addEventListener('input', function () {
+  var word = this.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.style.display = card.textContent.toLowerCase().includes(word) ? '' : 'none';
+  });
+});
+
+// BMI = weight (kg) / height (m) squared
+function bmi() {
+  var w = Number(document.getElementById('weight').value);
+  var h = Number(document.getElementById('height').value) / 100;
+  var out = document.getElementById('result');
+  if (w < 20 || w > 350 || h < 1 || h > 2.5) {
+    out.textContent = 'Please enter weight in kg and height in cm.';
+    return;
+  }
+  var v = Math.round(w / (h * h) * 10) / 10;
+  var group = v < 18.5 ? 'Underweight' : v < 25 ? 'Healthy range' : v < 30 ? 'Overweight' : 'Obesity range';
+  out.textContent = 'Your BMI is ' + v.toFixed(1) + ' (' + group + ')';
+}
+</script>
+</body>
+</html>
