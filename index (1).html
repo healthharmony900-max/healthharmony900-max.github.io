@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Harmony</title>
+<meta name="description" content="Health conditions, vital signs, fruit guide and health tools.">
+<link rel="icon" href="logo.png">
+<style>
+/* ===== logo.png COLOURS: change here to restyle the site ===== */
+:root{--teal:#00d8cd;--deep:#006d68;--leaf:#aed757;--ink:#101414;--soft:#f2fbfa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:var(--soft);color:var(--ink);line-height:1.55}
+.top{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.brand{display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:800;letter-spacing:2px}
+.brand img{height:34px}
+.brand small{font-weight:400;letter-spacing:4px}
+nav{display:flex;overflow-x:auto;gap:8px;padding:0 10px 8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--deep);background:#e0f8f6;padding:6px 14px;border-radius:20px;font-weight:600;font-size:14px}
+header{text-align:center;padding:32px 16px 24px;background:linear-gradient(160deg,#d5f8f5,#fff 55%,#eef8d8)}
+header .logo{width:130px;background:#fff;border-radius:50%;padding:18px;box-shadow:0 8px 28px rgba(0,216,205,.35)}
+h1{font-size:30px;line-height:1.2;margin-top:14px}
+h1 span{color:var(--deep)}
+.ecg{display:block;width:100%;max-width:600px;margin:10px auto;height:50px}
+.ecg path{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:900;animation:beat 3s linear infinite}
+@keyframes beat{from{stroke-dashoffset:900}to{stroke-dashoffset:-900}}
+input,select{width:100%;padding:13px;font-size:16px;border:2px solid #bdeeea;border-radius:12px;margin-bottom:10px;background:#fff;color:var(--ink)}
+#results{text-align:left}
+#results button{background:#fff;color:var(--ink);border:1px solid #cdeeea;margin-bottom:6px;text-align:left;font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:600px;margin:14px auto}
+.tiles a{background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);font-weight:700;border-bottom:4px solid var(--teal);font-size:15px}
+.tiles b{display:block;font-size:28px}
+.button{display:inline-block;background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:700}
+section{max-width:800px;margin:auto;padding:30px 14px;scroll-margin-top:100px}
+h2{font-size:24px;border-left:6px solid var(--leaf);padding-left:10px;margin-bottom:14px}
+h3{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.card{background:#fff;border-radius:20px;padding:14px 10px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.07);font-size:14px;scroll-margin-top:110px}
+.icon{width:66px;height:66px;margin:0 auto 8px;border-radius:50%;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:36px}
+details,.tool,.table{background:#fff;border-radius:16px;padding:14px;box-shadow:0 3px 12px rgba(0,0,0,.06);margin-bottom:10px;scroll-margin-top:110px}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:8px}
+.dot{margin-right:8px}
+.urgent{background:#fff0f0;border-radius:10px;padding:10px}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--deep);color:#fff}
+th,td{padding:8px;border-bottom:1px solid #dff3f1;text-align:left}
+button{width:100%;padding:12px;background:var(--deep);color:#fff;border:0;border-radius:12px;font-size:16px;font-weight:700;margin-bottom:8px}
+#log li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dff3f1;list-style:none;gap:8px}
+#log button{width:auto;background:none;color:#b00020;margin:0}
+#total,#result{font-size:18px;font-weight:800;margin:8px 0}
+footer{background:var(--ink);color:#fff;text-align:center;padding:26px 16px;font-size:14px}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><img src="logo.png" alt="Health Harmony logo">HEALTH <small>HARMONY</small></div>
+  <nav><a href="#home">Home</a><a href="#conditions">Conditions</a><a href="#vitals">Vital signs</a><a href="#foods">Fruits</a><a href="#blog">Blog</a><a href="#tools">Tools</a><a href="#about">About</a></nav>
+</div>
+
+<header id="home">
+  <img class="logo" src="logo.png" alt="">
+  <h1>Your health,<br><span>in harmony</span></h1>
+  <p>Clear health information for you and your family.</p>
+  <svg class="ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H190l12-10 12 10h18l12 20 16-46 16 40 12-14h40l14-8 14 8H600"/></svg>
+  <input id="search" type="search" placeholder="🔍 Search: malaria, mango, pressure...">
+  <div id="results"></div>
+  <div class="tiles">
+    <a href="#conditions"><b>🩺</b>Conditions</a>
+    <a href="#vitals"><b>💓</b>Vital signs</a>
+    <a href="#foods"><b>🍍</b>Fruit guide</a>
+    <a href="#tools"><b>🧮</b>Health tools</a>
+  </div>
+  <a class="button" href="https://www.tiktok.com/@healthharmony900">Follow @healthharmony900</a>
+</header>
+
+<section id="conditions">
+  <h2>Common Conditions</h2>
+  <p class="urgent">🚨 In an emergency, go to the nearest emergency unit at once.</p><br>
+  <details data-item="Hypertension (high blood pressure)">
+    <summary><span class="dot">🫀</span>Hypertension (high blood pressure)</summary>
+    <p><b>What it is:</b> Blood pressure that stays at 140/90 mmHg or higher on two different days.</p>
+    <p><b>Signs:</b> Usually none, so check your pressure regularly.</p>
+    <p><b>Care and prevention:</b> Less salt, more fruits and vegetables, activity, limit alcohol, no tobacco. Take medicines daily, even when you feel well.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Very high pressure with chest pain, breathlessness, confusion, weakness or vision changes.</p>
+  </details>
+  <details data-item="Diabetes">
+    <summary><span class="dot">🩸</span>Diabetes</summary>
+    <p><b>What it is:</b> High blood sugar because the body lacks insulin or cannot use it well.</p>
+    <p><b>Signs:</b> Thirst, frequent urination, tiredness, weight loss, slow-healing wounds. Some people have none.</p>
+    <p><b>Care and prevention:</b> Test your sugar, eat balanced meals, stay active, take medicines, check your feet and eyes.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Confusion, fainting, fits, deep fast breathing or vomiting. Low sugar causes sweating and shaking.</p>
+  </details>
+  <details data-item="Malaria">
+    <summary><span class="dot">🦟</span>Malaria</summary>
+    <p><b>What it is:</b> A parasite infection spread by mosquito bites.</p>
+    <p><b>Signs:</b> Fever, chills, headache, body aches, vomiting.</p>
+    <p><b>Care and prevention:</b> Test before treating, and finish the full prescribed course. Sleep under a treated net.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Fits, confusion, extreme weakness, unable to drink or feed, yellow eyes, dark urine or difficult breathing.</p>
+  </details>
+  <details data-item="COVID-19">
+    <summary><span class="dot">😷</span>COVID-19</summary>
+    <p><b>What it is:</b> A viral infection that mainly affects the airways.</p>
+    <p><b>Signs:</b> Fever, cough, sore throat, tiredness, loss of taste or smell.</p>
+    <p><b>Care and prevention:</b> Vaccination, hand hygiene, fresh air, stay away from others when sick, rest and fluids.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Difficulty breathing, chest pain, confusion or blue lips.</p>
+  </details>
+  <details data-item="Heart disease">
+    <summary><span class="dot">❤️</span>Heart disease</summary>
+    <p><b>What it is:</b> Problems of the heart and its blood vessels, often from narrowed arteries.</p>
+    <p><b>Signs:</b> Chest pain or pressure, breathlessness, swollen legs, palpitations, tiredness.</p>
+    <p><b>Care and prevention:</b> Control blood pressure, sugar and cholesterol. Do not smoke. Stay active.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Chest pain lasting more than a few minutes, especially with sweating or breathlessness.</p>
+  </details>
+  <details data-item="Stroke">
+    <summary><span class="dot">🧠</span>Stroke</summary>
+    <p><b>What it is:</b> Blood supply to part of the brain is blocked or a vessel bleeds.</p>
+    <p><b>Signs:</b> Face drooping, arm or leg weakness, speech trouble, sudden loss of balance or vision.</p>
+    <p><b>Care and prevention:</b> Control blood pressure, do not smoke, manage diabetes.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Any of these signs is an emergency, even if it passes. Note the time it started.</p>
+  </details>
+  <details data-item="Allergies">
+    <summary><span class="dot">🤧</span>Allergies</summary>
+    <p><b>What it is:</b> The immune system reacts to something usually harmless, such as dust, food or a medicine.</p>
+    <p><b>Signs:</b> Sneezing, itchy eyes, rash, hives, swelling.</p>
+    <p><b>Care and prevention:</b> Avoid known triggers and tell health workers about drug allergies.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Swollen tongue or throat, wheeze, breathlessness or fainting (anaphylaxis). Use adrenaline if prescribed and get emergency care.</p>
+  </details>
+  <details data-item="Asthma">
+    <summary><span class="dot">🫁</span>Asthma</summary>
+    <p><b>What it is:</b> Airways become narrow and inflamed.</p>
+    <p><b>Signs:</b> Wheeze, cough (often at night), chest tightness, breathlessness.</p>
+    <p><b>Care and prevention:</b> Use inhalers as prescribed, know your triggers, avoid smoke.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Too breathless to speak or walk, blue lips, or reliever inhaler not helping.</p>
+  </details>
+  <details data-item="Tuberculosis (TB)">
+    <summary><span class="dot">🔬</span>Tuberculosis (TB)</summary>
+    <p><b>What it is:</b> A bacterial infection, mostly of the lungs, spread through the air.</p>
+    <p><b>Signs:</b> Cough for 2 weeks or more, fever, night sweats, weight loss.</p>
+    <p><b>Care and prevention:</b> Get tested. Treatment lasts months and must be completed.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Coughing blood or difficulty breathing.</p>
+  </details>
+  <details data-item="HIV">
+    <summary><span class="dot">🎗️</span>HIV</summary>
+    <p><b>What it is:</b> A virus that weakens the immune system.</p>
+    <p><b>Signs:</b> Often none for years, so testing is the only way to know.</p>
+    <p><b>Care and prevention:</b> Daily treatment (ART) keeps people healthy. An undetectable viral load means no sexual transmission. Condoms and PrEP prevent infection.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> After a possible exposure, seek PEP at once, within 72 hours.</p>
+  </details>
+  <details data-item="Typhoid">
+    <summary><span class="dot">🚰</span>Typhoid</summary>
+    <p><b>What it is:</b> A bacterial infection from contaminated food or water.</p>
+    <p><b>Signs:</b> Persistent fever, headache, stomach pain, constipation or diarrhoea.</p>
+    <p><b>Care and prevention:</b> Get a test, finish prescribed antibiotics, drink safe water, wash hands.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Severe stomach pain, bleeding or confusion.</p>
+  </details>
+  <details data-item="Diarrhoea">
+    <summary><span class="dot">💧</span>Diarrhoea</summary>
+    <p><b>What it is:</b> Three or more loose stools a day.</p>
+    <p><b>Signs:</b> Watery stool, cramps, thirst.</p>
+    <p><b>Care and prevention:</b> Oral rehydration salts (mixed as the packet says), keep feeding and breastfeeding. Children also need zinc.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Blood in stool, very sleepy, unable to drink, sunken eyes or constant vomiting.</p>
+  </details>
+  <details data-item="Pneumonia">
+    <summary><span class="dot">🌬️</span>Pneumonia</summary>
+    <p><b>What it is:</b> An infection of the lungs.</p>
+    <p><b>Signs:</b> Cough, fever, fast breathing, chest pain.</p>
+    <p><b>Care and prevention:</b> See a health worker early. Vaccines help prevent it.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Chest drawing in, blue lips, confusion, or a child unable to drink.</p>
+  </details>
+  <details data-item="Urinary tract infection">
+    <summary><span class="dot">🚻</span>Urinary tract infection</summary>
+    <p><b>What it is:</b> An infection of the bladder or kidneys.</p>
+    <p><b>Signs:</b> Burning urine, frequent urination, lower tummy pain.</p>
+    <p><b>Care and prevention:</b> See a health worker for testing and treatment. Drink fluids.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Fever, back pain, vomiting, or symptoms in pregnancy.</p>
+  </details>
+  <details data-item="Anaemia">
+    <summary><span class="dot">🩺</span>Anaemia</summary>
+    <p><b>What it is:</b> Too little haemoglobin to carry oxygen.</p>
+    <p><b>Signs:</b> Tiredness, pale palms, dizziness, breathlessness.</p>
+    <p><b>Care and prevention:</b> Find the cause. Eat iron-rich foods and take supplements if advised.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Fainting, chest pain or breathlessness at rest.</p>
+  </details>
+  <details data-item="Stomach ulcers">
+    <summary><span class="dot">🔥</span>Stomach ulcers</summary>
+    <p><b>What it is:</b> Sores in the stomach or upper gut, often from H. pylori or pain medicines such as ibuprofen.</p>
+    <p><b>Signs:</b> Burning upper tummy pain, bloating, nausea.</p>
+    <p><b>Care and prevention:</b> Get tested and treated. Avoid unadvised painkillers and tobacco.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Black stool, vomiting blood or sudden severe pain.</p>
+  </details>
+  <details data-item="Sickle cell disease">
+    <summary><span class="dot">🧬</span>Sickle cell disease</summary>
+    <p><b>What it is:</b> An inherited condition that changes the shape of red blood cells.</p>
+    <p><b>Signs:</b> Painful episodes, anaemia, frequent infections, yellow eyes.</p>
+    <p><b>Care and prevention:</b> Regular clinic care, fluids, infection prevention. Test before planning children.</p>
+    <p class="urgent"><b>🚨 Get urgent care:</b> Fever, severe pain, breathing trouble, sudden weakness or a painful lasting erection.</p>
+  </details>
+</section>
+
+<section id="vitals">
+  <h2>Normal Vital Signs</h2>
+  <div class="table"><h3>Adults at rest</h3><table>
+    <tr><th>Sign</th><th>Usual range</th></tr>
+    <tr><td>Temperature</td><td>36.1 to 37.2 °C</td></tr>
+    <tr><td>Pulse</td><td>60 to 100 per minute</td></tr>
+    <tr><td>Breathing</td><td>12 to 20 per minute</td></tr>
+    <tr><td>Blood pressure</td><td>Below 120/80 is ideal; 140/90 or more is high</td></tr>
+    <tr><td>Oxygen saturation</td><td>95 to 100%</td></tr>
+    <tr><td>Fasting blood sugar</td><td>3.9 to 5.5 mmol/L</td></tr>
+  </table></div>
+  <div class="table"><h3>Children at rest (approximate)</h3><table>
+    <tr><th>Age</th><th>Pulse</th><th>Breathing</th></tr>
+    <tr><td>Under 1 month</td><td>100-160</td><td>30-60</td></tr>
+    <tr><td>1-12 months</td><td>100-160</td><td>30-50</td></tr>
+    <tr><td>1-2 years</td><td>90-150</td><td>24-40</td></tr>
+    <tr><td>3-5 years</td><td>80-140</td><td>22-34</td></tr>
+    <tr><td>6-12 years</td><td>70-120</td><td>18-30</td></tr>
+    <tr><td>13+ years</td><td>60-100</td><td>12-20</td></tr>
+  </table></div>
+  <p><small>Ranges vary between sources and people. A sick-looking person needs care even if the numbers look normal.</small></p>
+</section>
+
+<section id="foods">
+  <h2>Fruit Guide</h2>
+  <div class="grid">
+    <div class="card" data-item="Orange" style="--tile:#ffe0b8"><div class="icon">🍊</div><h3>Orange</h3><p>Rich in vitamin C, which helps you absorb iron from plants.</p></div>
+    <div class="card" data-item="Banana" style="--tile:#fff3b0"><div class="icon">🍌</div><h3>Banana</h3><p>Gives potassium and quick energy.</p></div>
+    <div class="card" data-item="Mango" style="--tile:#ffe2a8"><div class="icon">🥭</div><h3>Mango</h3><p>Good source of vitamin C and beta-carotene.</p></div>
+    <div class="card" data-item="Pineapple" style="--tile:#fff0a8"><div class="icon">🍍</div><h3>Pineapple</h3><p>Provides vitamin C and manganese.</p></div>
+    <div class="card" data-item="Watermelon" style="--tile:#ffd0d0"><div class="icon">🍉</div><h3>Watermelon</h3><p>About 90% water, helping hydration.</p></div>
+    <div class="card" data-item="Papaya (pawpaw)" style="--tile:#ffd9bd"><div class="icon">🧡</div><h3>Papaya (pawpaw)</h3><p>Vitamin C, folate and fibre.</p></div>
+    <div class="card" data-item="Passion fruit" style="--tile:#e6d3f2"><div class="icon">🟣</div><h3>Passion fruit</h3><p>High in fibre when you eat the seeds.</p></div>
+    <div class="card" data-item="Avocado" style="--tile:#dcefbc"><div class="icon">🥑</div><h3>Avocado</h3><p>Fibre and healthy unsaturated fats.</p></div>
+    <div class="card" data-item="Jackfruit (fene)" style="--tile:#eef3b8"><div class="icon">🍈</div><h3>Jackfruit (fene)</h3><p>Provides fibre, potassium and vitamin C.</p></div>
+    <div class="card" data-item="Guava" style="--tile:#d9f0c0"><div class="icon">🍐</div><h3>Guava</h3><p>Exceptionally high in vitamin C.</p></div>
+    <div class="card" data-item="Apple" style="--tile:#ffd2cc"><div class="icon">🍎</div><h3>Apple</h3><p>The skin adds useful fibre.</p></div>
+    <div class="card" data-item="Green apple" style="--tile:#def2bd"><div class="icon">🍏</div><h3>Green apple</h3><p>A crunchy, fibre-rich snack.</p></div>
+    <div class="card" data-item="Pear" style="--tile:#e8f4bd"><div class="icon">🍐</div><h3>Pear</h3><p>A good source of fibre.</p></div>
+    <div class="card" data-item="Lemon" style="--tile:#fff6a8"><div class="icon">🍋</div><h3>Lemon</h3><p>Vitamin C to brighten food and water.</p></div>
+    <div class="card" data-item="Lime" style="--tile:#dff5b5"><div class="icon">🍋‍🟩</div><h3>Lime</h3><p>Adds vitamin C and flavour without salt.</p></div>
+    <div class="card" data-item="Tangerine" style="--tile:#ffdcae"><div class="icon">🍊</div><h3>Tangerine</h3><p>An easy-peel source of vitamin C.</p></div>
+    <div class="card" data-item="Grapefruit" style="--tile:#ffd1c4"><div class="icon">🍊</div><h3>Grapefruit</h3><p>Has vitamin C. It interacts with some medicines, so ask your pharmacist.</p></div>
+    <div class="card" data-item="Grapes" style="--tile:#e3d4f5"><div class="icon">🍇</div><h3>Grapes</h3><p>Contain water and plant polyphenols.</p></div>
+    <div class="card" data-item="Strawberry" style="--tile:#ffd0d6"><div class="icon">🍓</div><h3>Strawberry</h3><p>Rich in vitamin C.</p></div>
+    <div class="card" data-item="Blueberry" style="--tile:#d5ddf7"><div class="icon">🫐</div><h3>Blueberry</h3><p>Contains anthocyanins and fibre.</p></div>
+    <div class="card" data-item="Raspberry" style="--tile:#ffd3de"><div class="icon">🔴</div><h3>Raspberry</h3><p>Very high in fibre.</p></div>
+    <div class="card" data-item="Blackberry" style="--tile:#e0d8ea"><div class="icon">⚫</div><h3>Blackberry</h3><p>Fibre, vitamin C and vitamin K.</p></div>
+    <div class="card" data-item="Cranberry" style="--tile:#ffd4d4"><div class="icon">🔴</div><h3>Cranberry</h3><p>Contains plant compounds. It does not treat a urine infection.</p></div>
+    <div class="card" data-item="Mulberry" style="--tile:#e7d3ee"><div class="icon">🫐</div><h3>Mulberry</h3><p>Provides vitamin C and some iron.</p></div>
+    <div class="card" data-item="Gooseberry" style="--tile:#e3f2c2"><div class="icon">🟢</div><h3>Gooseberry</h3><p>Contains vitamin C and fibre.</p></div>
+    <div class="card" data-item="Cherry" style="--tile:#ffcfd5"><div class="icon">🍒</div><h3>Cherry</h3><p>Contains potassium and antioxidants.</p></div>
+    <div class="card" data-item="Peach" style="--tile:#ffdcc8"><div class="icon">🍑</div><h3>Peach</h3><p>Juicy, with vitamin C and fibre.</p></div>
+    <div class="card" data-item="Plum" style="--tile:#e8d2ea"><div class="icon">🟣</div><h3>Plum</h3><p>Gives fibre and vitamin K.</p></div>
+    <div class="card" data-item="Apricot" style="--tile:#ffe0bd"><div class="icon">🟠</div><h3>Apricot</h3><p>A source of beta-carotene.</p></div>
+    <div class="card" data-item="Kiwi" style="--tile:#dcf0b4"><div class="icon">🥝</div><h3>Kiwi</h3><p>High in vitamin C and fibre.</p></div>
+    <div class="card" data-item="Coconut" style="--tile:#efe3d3"><div class="icon">🥥</div><h3>Coconut</h3><p>Provides fibre but is high in saturated fat.</p></div>
+    <div class="card" data-item="Melon" style="--tile:#e2f5c9"><div class="icon">🍈</div><h3>Melon</h3><p>Refreshing and water-rich.</p></div>
+    <div class="card" data-item="Pomegranate" style="--tile:#ffd1d6"><div class="icon">❤️</div><h3>Pomegranate</h3><p>Seeds give fibre and polyphenols.</p></div>
+    <div class="card" data-item="Fig" style="--tile:#ead8cc"><div class="icon">🟤</div><h3>Fig</h3><p>A good source of fibre.</p></div>
+    <div class="card" data-item="Dates" style="--tile:#ecdcc4"><div class="icon">🌴</div><h3>Dates</h3><p>Fibre and potassium, but high in natural sugar.</p></div>
+    <div class="card" data-item="Tamarind" style="--tile:#ead6c0"><div class="icon">🟤</div><h3>Tamarind</h3><p>A tangy source of magnesium.</p></div>
+    <div class="card" data-item="Soursop" style="--tile:#e1efcf"><div class="icon">🍈</div><h3>Soursop</h3><p>Gives vitamin C and fibre.</p></div>
+    <div class="card" data-item="Custard apple" style="--tile:#e5f0c8"><div class="icon">🍏</div><h3>Custard apple</h3><p>Provides vitamin C and vitamin B6.</p></div>
+    <div class="card" data-item="Tree tomato" style="--tile:#ffd6c2"><div class="icon">🍅</div><h3>Tree tomato</h3><p>Contains vitamins A and C.</p></div>
+    <div class="card" data-item="Lychee" style="--tile:#ffd8dd"><div class="icon">🔴</div><h3>Lychee</h3><p>Sweet and rich in vitamin C.</p></div>
+    <div class="card" data-item="Dragon fruit" style="--tile:#fbd3ea"><div class="icon">🐉</div><h3>Dragon fruit</h3><p>Water-rich with some fibre.</p></div>
+    <div class="card" data-item="Persimmon" style="--tile:#ffdab3"><div class="icon">🟠</div><h3>Persimmon</h3><p>Fibre and beta-carotene.</p></div>
+    <div class="card" data-item="Loquat" style="--tile:#ffeab0"><div class="icon">🟡</div><h3>Loquat</h3><p>Contains beta-carotene.</p></div>
+    <div class="card" data-item="Java plum (jambula)" style="--tile:#e2d0ee"><div class="icon">🟣</div><h3>Java plum (jambula)</h3><p>A seasonal fruit with vitamin C.</p></div>
+    <div class="card" data-item="Sugarcane" style="--tile:#e0f0c4"><div class="icon">🎋</div><h3>Sugarcane</h3><p>Mostly natural sugar, so enjoy in moderation.</p></div>
+    <div class="card" data-item="Star fruit" style="--tile:#fff2a6"><div class="icon">⭐</div><h3>Star fruit</h3><p>Avoid it if you have kidney disease. It can be dangerous.</p></div>
+  </div><br>
+  <h2>Vegetables</h2>
+  <div class="grid">
+    <div class="card" data-item="Dodo (amaranth)" style="--tile:#d8efcb"><div class="icon">🥬</div><h3>Dodo (amaranth)</h3><p>Leafy green with folate, iron and vitamin A precursors.</p></div>
+    <div class="card" data-item="Nakati" style="--tile:#dcf0cd"><div class="icon">🌿</div><h3>Nakati</h3><p>A local leafy green that adds fibre and minerals.</p></div>
+    <div class="card" data-item="Pumpkin" style="--tile:#ffdfba"><div class="icon">🎃</div><h3>Pumpkin</h3><p>Beta-carotene, which the body turns into vitamin A.</p></div>
+    <div class="card" data-item="Carrot" style="--tile:#ffdcbc"><div class="icon">🥕</div><h3>Carrot</h3><p>A rich source of beta-carotene.</p></div>
+    <div class="card" data-item="Tomato" style="--tile:#ffd2cc"><div class="icon">🍅</div><h3>Tomato</h3><p>Contains lycopene and vitamin C.</p></div>
+    <div class="card" data-item="Broccoli" style="--tile:#d6efc8"><div class="icon">🥦</div><h3>Broccoli</h3><p>Vitamin C, vitamin K and fibre.</p></div>
+    <div class="card" data-item="Onion" style="--tile:#f0e0d0"><div class="icon">🧅</div><h3>Onion</h3><p>Adds flavour, so you can use less salt.</p></div>
+    <div class="card" data-item="Cucumber" style="--tile:#dcf2c8"><div class="icon">🥒</div><h3>Cucumber</h3><p>Mostly water and refreshing.</p></div>
+  </div>
+</section>
+
+<section id="blog">
+  <h2>Blog</h2>
+  <!-- To add a post: copy from <details> to </details>, newest first -->
+  <details data-item="Know your blood pressure numbers">
+    <summary>Know your blood pressure numbers</summary>
+    <p>High blood pressure often has no symptoms. Rest for 5 minutes, sit with your arm supported, then measure. If readings stay high, see a health worker.</p>
+  </details>
+  <details data-item="Fever: test before you treat malaria">
+    <summary>Fever: test before you treat malaria</summary>
+    <p>Many illnesses cause fever. A quick blood test shows whether it is malaria, so you get the right treatment.</p>
+  </details>
+  <details data-item="How much fruit and vegetables do you need?">
+    <summary>How much fruit and vegetables do you need?</summary>
+    <p>The World Health Organization advises adults to eat at least 400 g a day, about five portions. Cassava, potatoes and other starchy roots don't count.</p>
+  </details>
+  <details data-item="Clean hands, fewer infections">
+    <summary>Clean hands, fewer infections</summary>
+    <p>Wash with soap and running water, scrubbing for at least 20 seconds. Wash before cooking and eating, and after using the toilet.</p>
+  </details>
+</section>
+
+<section id="tools">
+  <h2>Calorie Tracker</h2>
+  <div class="tool">
+    <select id="pick"><option value="">Choose a food (optional)</option><option value="180">Matooke, cooked (1 cup): about 180 kcal</option><option value="220">Posho (1 cup): about 220 kcal</option><option value="205">Rice, cooked (1 cup): about 205 kcal</option><option value="110">Sweet potato (1 medium): about 110 kcal</option><option value="225">Beans, cooked (1 cup): about 225 kcal</option><option value="280">Chapati (1): about 280 kcal</option><option value="78">Boiled egg (1): about 78 kcal</option><option value="165">Chicken, no skin (100 g): about 165 kcal</option><option value="130">Fish (100 g): about 130 kcal</option><option value="150">Milk, whole (1 cup): about 150 kcal</option><option value="170">Groundnuts (30 g): about 170 kcal</option><option value="105">Banana (1 medium): about 105 kcal</option><option value="62">Orange (1): about 62 kcal</option><option value="100">Mango (1 cup): about 100 kcal</option><option value="160">Avocado (half): about 160 kcal</option><option value="40">Greens, cooked (1 cup): about 40 kcal</option><option value="125">Soda (300 ml): about 125 kcal</option></select>
+    <input id="food" placeholder="Food name">
+    <input id="kcal" type="number" min="1" placeholder="Calories (kcal)">
+    <button onclick="addFood()">Add food</button>
+    <ul id="log"></ul>
+    <p id="total"></p>
+    <button onclick="clearDay()">Clear list</button>
+    <small>Values are estimates and depend on portion and cooking. Your list is saved on this phone and starts fresh each day. Calorie needs differ, so ask a nutritionist about yours.</small>
+  </div>
+  <h2 style="margin-top:24px">BMI Calculator</h2>
+  <div class="tool">
+    <input id="weight" type="number" placeholder="Weight in kg">
+    <input id="height" type="number" placeholder="Height in cm">
+    <button onclick="bmi()">Calculate</button>
+    <p id="result"></p>
+    <small>For adults 20 and over. Not for pregnancy. A screening guide, not a diagnosis.</small>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Health Harmony shares clear health education to help you make informed choices.</p>
+</section>
+
+<footer>
+  <p>This site is for education only and does not replace advice from a health professional.</p>
+  <p><a href="https://www.tiktok.com/@healthharmony900">TikTok @healthharmony900</a> · #HealthHarmony</p>
+</footer>
+
+<script>
+function $(id){return document.getElementById(id)}
+
+// Search everything that has data-item
+$('search').addEventListener('input', function(){
+  var word = this.value.trim().toLowerCase(), box = $('results');
+  box.textContent = '';
+  if (word.length < 2) return;
+  var found = Array.from(document.querySelectorAll('[data-item]')).filter(function(el){
+    return el.textContent.toLowerCase().includes(word);
+  });
+  // title matches come first
+  found.sort(function(a,b){
+    return b.dataset.item.toLowerCase().includes(word) - a.dataset.item.toLowerCase().includes(word);
+  });
+  found.slice(0,8).forEach(function(el){
+    var btn = document.createElement('button');
+    btn.textContent = el.dataset.item;
+    btn.onclick = function(){ if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView(); };
+    box.appendChild(btn);
+  });
+  if (!found.length) box.textContent = 'Nothing found. Try another word.';
+});
+
+// Calorie tracker
+var today = new Date().toDateString(), items = [];
+try {
+  var saved = JSON.parse(localStorage.getItem('hhFood'));
+  if (saved && saved.day === today) items = saved.items;
+} catch (e) {}
+function show(){
+  var list = $('log'), sum = 0;
+  list.textContent = '';
+  items.forEach(function(item, i){
+    sum += item.kcal;
+    var li = document.createElement('li'), span = document.createElement('span'), x = document.createElement('button');
+    span.textContent = item.name + ': ' + item.kcal + ' kcal';
+    x.textContent = '✕';
+    x.onclick = function(){ items.splice(i,1); save(); };
+    li.append(span, x);
+    list.appendChild(li);
+  });
+  $('total').textContent = 'Total today: ' + sum + ' kcal';
+}
+function save(){
+  try { localStorage.setItem('hhFood', JSON.stringify({day:today, items:items})); } catch (e) {}
+  show();
+}
+$('pick').addEventListener('change', function(){
+  if (!this.value) return;
+  $('food').value = this.options[this.selectedIndex].text.split(':')[0];
+  $('kcal').value = this.value;
+});
+function addFood(){
+  var name = $('food').value.trim(), kcal = Math.round(Number($('kcal').value));
+  if (!name || !(kcal > 0)) { $('total').textContent = 'Enter a food and its calories.'; return; }
+  items.push({name:name, kcal:kcal});
+  $('food').value = $('kcal').value = $('pick').value = '';
+  save();
+}
+function clearDay(){ items = []; save(); }
+show();
+
+function bmi(){
+  var w = Number($('weight').value), h = Number($('height').value)/100;
+  if (w < 20 || w > 350 || h < 1 || h > 2.5) { $('result').textContent = 'Enter weight in kg and height in cm.'; return; }
+  var v = Math.round(w/(h*h)*10)/10;
+  var group = v < 18.5 ? 'Underweight' : v < 25 ? 'Healthy range' : v < 30 ? 'Overweight' : 'Obesity range';
+  $('result').textContent = 'Your BMI is ' + v.toFixed(1) + ' (' + group + ')';
+}
+</script>
+</body>
+</html>
