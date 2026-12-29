@@ -1,15 +1,17 @@
 # Health Harmony 🌿
 
-Health Harmony is a simple, mobile-friendly website that shares clear, research-based health education.
+A mobile-friendly health education website.
 
 ## Features
-- Searchable food guide
-- Health blog
-- BMI calculator for adults
-- Link to the Health Harmony TikTok channel
+- Search across conditions, foods and blog posts
+- Guide to common medical conditions
+- Normal vital signs for adults and children
+- Fruit and vegetable guide
+- Calorie tracker and BMI calculator
+- TikTok: [@healthharmony900](https://www.tiktok.com/@healthharmony900)
 
 ## Built with
 HTML, CSS and JavaScript in a single file (`index.html`).
 
 ## Disclaimer
-This site is for education only and does not replace advice from a health professional.
+For education only. It does not replace advice from a health professional.
